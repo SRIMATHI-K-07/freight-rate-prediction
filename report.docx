@@ -1,0 +1,115 @@
+# FREIGHT RATE PREDICTION – MACHINE LEARNING ASSESSMENT
+
+**Candidate:** Srimathi  
+**Project:** Freight Rate Prediction  
+**Algorithm:** CatBoost Regressor
+
+## 1. Introduction
+
+The objective of this project is to develop a machine learning model that predicts freight rates based on shipment details such as pickup location, delivery location, distance, equipment type, weight, and date.
+
+The project uses historical freight data to train and evaluate a regression model. The trained model is then used to generate predictions for unseen validation data and fixed December shipment inputs.
+
+## 2. Dataset Description
+
+The assessment dataset contains historical shipment information, including:
+
+- Pickup and delivery locations
+- Pickup and delivery coordinates
+- Distance
+- Equipment type
+- Shipment weight
+- Shipment date
+- Market index
+- Quote signal
+- Posted freight rate
+
+The development dataset contains 48,000 records, while the final validation dataset contains 12,000 records.
+## 3. Data Preprocessing
+
+The dataset was checked for missing values and data quality issues.
+
+The following preprocessing steps were performed:
+
+- Missing weight values were filled using the median.
+- Missing market index values were handled using median imputation when the column was available.
+- Date columns were converted into datetime format.
+- Categorical features were handled by the CatBoost model.
+- The dataset was checked to ensure the required features were available.
+
+## 4. Feature Engineering
+
+Additional features were created to improve the model's prediction performance.
+
+The engineered features include:
+
+- Route: Combination of pickup and delivery locations.
+- Month: Month extracted from the shipment date.
+- Day: Day of the month.
+- Day of week: Weekday information.
+- Day of year: Position of the date within the year.
+
+The model uses shipment locations, equipment type, distance, weight, route, and date-related features to predict freight rates.
+## 5. Model Training
+
+CatBoost Regressor was selected for this freight rate prediction task.
+
+CatBoost is a gradient boosting algorithm that works effectively with numerical and categorical data.
+
+The model was trained using the processed development dataset. Early stopping was used to prevent unnecessary training and reduce overfitting.
+
+## 6. Validation Strategy
+
+The development dataset was divided into training and validation subsets. The training subset was used to fit the model, while the validation subset was used to evaluate its performance on unseen records.
+
+The validation results were measured using three regression metrics:
+
+- Mean Absolute Error (MAE)
+- Root Mean Squared Error (RMSE)
+- R-squared (R²)
+
+## 7. Model Evaluation Results
+
+The model achieved the following results:
+
+| Metric | Result |
+|---|---:|
+| MAE | 112.64 |
+| RMSE | 527.94 |
+| R² Score | 0.8697 |
+
+The R² score indicates that the model explains approximately 86.97% of the variation in the validation target values.
+## 8. Final Predictions
+
+After training and evaluation, the model was used to predict freight rates for all 12,000 records in the provided validation dataset.
+
+The predictions were saved in `validation_predictions.csv` with the required columns:
+
+- `load_id`
+- `predicted_rate`
+
+The output file was checked to ensure that all 12,000 records had predictions.
+
+## 9. December Freight Rate Analysis
+
+The trained model was also used to predict daily freight rates for December 1–31, 2025.
+
+The fixed shipment details were:
+
+- Pickup: Lexington
+- Delivery: Fort Wayne
+- Distance: 360 miles
+- Equipment: Dry Van
+- Weight: 32,000 lbs
+
+The predicted rates were saved in `december_predictions.csv`.
+
+A chart named `candidate_december.png` was generated to visualize the predicted daily freight rates for December.
+
+## 10. Conclusion
+
+This project demonstrates the application of machine learning techniques to freight rate prediction.
+
+The CatBoost Regressor model achieved an R² score of approximately 0.87 on the internal validation data. The model was also used to generate predictions for the final validation dataset and the fixed December shipment scenario.
+
+This project provided practical experience in data preprocessing, feature engineering, regression modelling, model evaluation, and prediction generation.
